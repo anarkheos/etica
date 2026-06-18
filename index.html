@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sistema de Identidad Ética Profesional para Diseñadores Digitales y Multimedia. Un compendio de manifiesto, principios y decálogo para el ejercicio ético del diseño.">
+    <title>Identidad Ética Profesional | Diseñador Digital & Multimedia</title>
+
+    <!-- Modern Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Elegant Dark Blue/Teal Theme */
+            --bg: #0f172a;
+            /* Slate 900 */
+            --surface: rgba(30, 41, 59, 0.7);
+            /* Slate 800 */
+            --surface-hover: rgba(51, 65, 85, 0.8);
+            /* Slate 700 */
+            --primary: #38bdf8;
+            /* Sky 400 */
+            --secondary: #818cf8;
+            /* Indigo 400 */
+            --text: #f8fafc;
+            /* Slate 50 */
+            --text-muted: #94a3b8;
+            /* Slate 400 */
+            --border: rgba(255, 255, 255, 0.1);
+            --border-hover: rgba(56, 189, 248, 0.4);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            margin-top: 0;
+        }
+
+        /* Subtle animated mesh background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.08), transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            z-index: 101;
+            /* To stay above mobile menu */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 101;
+            border: none;
+            background: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 30%, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+            max-width: 1000px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .hero-btn {
+            padding: 15px 35px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .hero-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-20px);
+            }
+
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            display: block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+
+        /* Manifiesto Text */
+        .manifiesto-intro {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            text-align: center;
+            color: var(--text);
+            padding: 40px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .manifiesto-intro span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Grid Layouts */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .card>* {
+            z-index: 1;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-hover);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background: rgba(56, 189, 248, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1);
+            color: #fff;
+            background: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+            flex-grow: 1;
+        }
+
+        /* Quote Box */
+        .quote-box {
+            border-left: 4px solid var(--secondary);
+            padding: 25px 35px;
+            background: linear-gradient(90deg, rgba(129, 140, 248, 0.1), transparent);
+            margin: 0 auto 60px;
+            max-width: 900px;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            border-radius: 0 12px 12px 0;
+            line-height: 1.7;
+        }
+
+        .quote-box.decalogo-quote {
+            border-color: var(--primary);
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), transparent);
+        }
+
+        .quote-box i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* Decalogo Timeline/List */
+        .decalogo-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .decalogo-item {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 20px 30px;
+            border-radius: 12px;
+            transition: transform 0.3s, background 0.3s, border-color 0.3s;
+        }
+
+        .decalogo-item:hover {
+            transform: translateX(10px);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+        }
+
+        .decalogo-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+            min-width: 60px;
+            transition: -webkit-text-stroke 0.3s;
+        }
+
+        .decalogo-item:hover .decalogo-num {
+            -webkit-text-stroke: 1px var(--primary);
+        }
+
+        .decalogo-text {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--text);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .heart {
+            color: #ef4444;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+
+            section {
+                padding: 80px 40px;
+            }
+
+            .section-title {
+                font-size: 2.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(15, 23, 42, 0.98);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 40px;
+                transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+                border-left: 1px solid var(--border);
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+
+            /* Hamburger animation */
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+                background-color: var(--primary);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+                background-color: var(--primary);
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 40px;
+            }
+
+            .grid-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .manifiesto-intro {
+                padding: 25px;
+                font-size: 1rem;
+            }
+
+            .quote-box {
+                padding: 20px;
+                font-size: 1rem;
+            }
+
+            .decalogo-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                padding: 20px;
+            }
+
+            .decalogo-num {
+                min-width: auto;
+                font-size: 2.2rem;
+            }
+
+            .decalogo-item:hover {
+                transform: translateY(-5px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <nav>
+        <a href="#" class="logo">Ética.</a>
+        <button class="hamburger" aria-label="Abrir menú" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="nav-links">
+            <a href="#manifiesto" onclick="closeMenu()">Manifiesto</a>
+            <a href="#principios" onclick="closeMenu()">Principios</a>
+            <a href="#decalogo" onclick="closeMenu()">Decálogo</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1 data-aos="fade-up">Identidad Ética Profesional</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Diseñador Digital & Multimedia. Construyendo herramientas
+            transparentes, respetuosas y enfocadas en la autonomía humana.</p>
+        <a href="#manifiesto" class="hero-btn" data-aos="fade-up" data-aos-delay="200">Explorar la Visión</a>
+
+        <a href="#manifiesto" class="scroll-indicator">
+            <i class="fa-solid fa-chevron-down"></i>
+        </a>
+    </header>
+
+    <!-- ARTEFACTO 1: MANIFIESTO -->
+    <section id="manifiesto">
+        <h2 class="section-title" data-aos="fade-up">Manifiesto Profesional</h2>
+
+        <div class="manifiesto-intro" data-aos="fade-up">
+            <p>Soy un diseñador digital comprometido con crear herramientas, no prisiones digitales. Rechazo la economía
+                de la atención: el éxito de un producto se mide por su eficacia para resolver problemas, no por su
+                tiempo de retención. El diseño debe ser un puente técnico para potenciar la autonomía humana, no un
+                instrumento para manipular conductas.</p>
+            <br>
+            <p>Mi enfoque une eficiencia y ética. Respeto el tiempo, la privacidad y la desconexión del usuario. Diseño
+                interfaces donde la complejidad técnica ocurre en segundo plano (<span>"magia"</span>), permitiendo a
+                las personas mantener el control total de sus datos y autoría. El diseño debe asumir su responsabilidad
+                social: descentralizar la tecnología y rechazar activamente las prácticas que conviertan al usuario en
+                mercancía.</p>
+        </div>
+
+        <h3 style="text-align: center; margin-bottom: 40px; font-size: 2rem; color: #fff;" data-aos="fade-up">Los 10
+            Pilares de mi Postura</h3>
+
+        <div class="grid-cards">
+            <div class="card" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3>1. Diseño para la Utilidad</h3>
+                <p>El objetivo es que el usuario resuelva su problema y salga. Rechazo las trampas de diseño (Dark
+                    Patterns) y las mecánicas adictivas diseñadas para robarle tiempo.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fa-solid fa-database"></i></div>
+                <h3>2. Soberanía de Datos</h3>
+                <p>Las personas deciden dónde alojar su información (nube o Self-Hosting), garantizando siempre la
+                    portabilidad absoluta.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fa-solid fa-wifi"></i></div>
+                <h3>3. Primacía Local</h3>
+                <p>Los productos deben funcionar de manera autónoma en el dispositivo. La red es un complemento para
+                    sincronizar, no una condición obligatoria de uso.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h3>4. Automatización Transparente</h3>
+                <p>El software realiza las tareas pesadas de forma invisible, comunicándose mediante señales
+                    minimalistas que no interrumpan el flujo ni generen fatiga cognitiva.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h3>5. Optimización Ética</h3>
+                <p>Combato la vida útil limitada optimizando el código y las interfaces para funcionar con requisitos
+                    mínimos, respetando el hardware y el ancho de banda del usuario.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><i class="fa-solid fa-hammer"></i></div>
+                <h3>6. Herramientas Específicas</h3>
+                <p>Priorizo interfaces especializadas que dominen un problema concreto frente a sistemas genéricos
+                    saturados de funciones mediocres.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                <h3>7. Personalización Adaptativa</h3>
+                <p>Aunque diseñamos para muchos, servimos al individuo. Las interfaces deben adaptarse a la identidad,
+                    necesidades y capacidades únicas de cada persona.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-icon"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>8. Control Total del Usuario</h3>
+                <p>El software es una extensión de la voluntad humana, no una agenda corporativa. Nada ocurre fuera de
+                    la supervisión de la persona, quien siempre tiene la última palabra.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="450">
+                <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                <h3>9. Coexistencia con IA</h3>
+                <p>Entiendo la IA como un motor técnico auxiliar, nunca como un sustituto del criterio ético. Su uso
+                    debe ser transparente, auditado y libre de plagio o sesgos.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="500">
+                <div class="card-icon"><i class="fa-solid fa-handshake"></i></div>
+                <h3>10. Respeto a la Autoría</h3>
+                <p>La propiedad intelectual es sagrada. Daré crédito al trabajo de terceros, fomentaré relaciones
+                    basadas en la honestidad técnica y rechazaré desarrollar software dañino.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTEFACTO 2: CARTA DE PRINCIPIOS -->
+    <section id="principios">
+        <h2 class="section-title" data-aos="fade-up">Carta de Principios</h2>
+
+        <div class="quote-box" data-aos="fade-right">
+            <i class="fa-solid fa-quote-left"></i>
+            El Diseño Digital y Multimedia atraviesa una encrucijada ética. Ante el rezago de los marcos regulatorios,
+            las decisiones sobre privacidad y atención recaen en nosotros. Este documento es un protocolo operativo, no
+            un manifiesto abstracto, diseñado para traducir convicciones filosóficas en directrices técnicas concretas.
+            Funciona como un escudo contra la monetización agresiva y las presiones del mercado, trazando el rumbo para
+            garantizar que cada producto sea eficiente, respetuoso y socialmente responsable.
+        </div>
+
+        <div class="grid-cards">
+            <div class="card" data-aos="fade-up" data-aos-delay="50">
+                <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+                <h3>1. Transparencia Radical</h3>
+                <p>Rechazo cualquier interfaz diseñada para manipular o engañar al usuario en favor de métricas
+                    corporativas. El diseño debe ser honesto: cancelar una suscripción o configurar la privacidad debe
+                    ser tan simple como registrarse.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+                <h3>2. Soberanía de Datos</h3>
+                <p>El usuario es el único dueño de su información. Mis desarrollos usarán arquitecturas abiertas que
+                    permitan elegir entre la nube o el Self-Hosting, garantizando compatibilidad.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="150">
+                <div class="card-icon"><i class="fa-solid fa-copyright"></i></div>
+                <h3>3. Respeto por la Autoría</h3>
+                <p>Protejo la propiedad intelectual. Usaré recursos de terceros bajo licencias explícitas y con los
+                    créditos correspondientes, basando mi trabajo en la originalidad.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                <h3>4. Uso Crítico de la IA</h3>
+                <p>La inteligencia artificial es un motor de automatización, no un sustituto del criterio humano. La
+                    usaré para optimizar, asegurando que los resultados sean auditados éticamente.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="250">
+                <div class="card-icon"><i class="fa-solid fa-house-signal"></i></div>
+                <h3>5. Primacía Local</h3>
+                <p>La falta de internet no debe limitar la productividad. Diseñaré interfaces que operen de forma
+                    autónoma, usando la red solo como capa de sincronización secundaria.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-icon"><i class="fa-solid fa-recycle"></i></div>
+                <h3>6. Optimización y Sostenibilidad</h3>
+                <p>Desperdiciar hardware con software ineficiente es una falta ética. Optimizaré rigurosamente el código
+                    para reducir el consumo energético y la obsolescencia.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="350">
+                <div class="card-icon"><i class="fa-solid fa-people-arrows"></i></div>
+                <h3>7. Alianzas y Honestidad</h3>
+                <p>Mis relaciones profesionales se regirán por la transparencia técnica. Rechazaré encargos que exploten
+                    comunidades, fomentando el respeto y crecimiento justo.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-icon"><i class="fa-solid fa-feather"></i></div>
+                <h3>8. Minimización de Dificultad</h3>
+                <p>La mejor interfaz es la que no se siente. Reduciré la carga mental mediante una automatización
+                    invisible, permitiendo que el software sea una extensión fluida.</p>
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="450">
+                <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                <h3>9. Compromiso Social</h3>
+                <p>Asumo la responsabilidad del impacto de mis productos. Diseñaré herramientas destinadas a potenciar
+                    las capacidades humanas y la descentralización técnica.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ARTEFACTO 3: DECÁLOGO -->
+    <section id="decalogo">
+        <h2 class="section-title" data-aos="fade-up">Decálogo Profesional</h2>
+
+        <div class="quote-box decalogo-quote" data-aos="fade-left">
+            <i class="fa-solid fa-list-check" style="color: var(--primary);"></i>
+            Mientras que el manifiesto delinea la visión y la carta de principios el marco conceptual, el Decálogo
+            Profesional funciona como una lista de verificación táctica de uso diario. Sintetiza los compromisos en diez
+            mandamientos que actúan como el último filtro ético antes de compilar código, publicar una interfaz o firmar
+            un contrato.
+        </div>
+
+        <div class="decalogo-list">
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="50">
+                <div class="decalogo-num">01</div>
+                <div class="decalogo-text">Priorizar herramientas útiles sobre sistemas diseñados para retener la
+                    atención.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="decalogo-num">02</div>
+                <div class="decalogo-text">Garantizar la soberanía de los datos, facilitando opciones de control local y
+                    auto-alojamiento.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="150">
+                <div class="decalogo-num">03</div>
+                <div class="decalogo-text">Eliminar trampas de diseño, asegurando una interacción transparente y
+                    honesta.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="decalogo-num">04</div>
+                <div class="decalogo-text">Diseñar con enfoque offline-first, donde la conectividad sea un complemento y
+                    no un requisito.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="250">
+                <div class="decalogo-num">05</div>
+                <div class="decalogo-text">Optimizar recursos y código para asegurar el rendimiento en hardware con vida
+                    útil limitada.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="300">
+                <div class="decalogo-num">06</div>
+                <div class="decalogo-text">Respetar la propiedad intelectual mediante el uso responsable de licencias y
+                    atribuciones.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="350">
+                <div class="decalogo-num">07</div>
+                <div class="decalogo-text">Integrar la inteligencia artificial exclusivamente como soporte técnico,
+                    manteniendo el criterio humano como guía.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="400">
+                <div class="decalogo-num">08</div>
+                <div class="decalogo-text">Minimizar la dificultad de uso mediante interfaces que prioricen la autonomía
+                    del usuario.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="450">
+                <div class="decalogo-num">09</div>
+                <div class="decalogo-text">Mantener la transparencia financiera y técnica en todas las relaciones
+                    profesionales.</div>
+            </div>
+
+            <div class="decalogo-item" data-aos="fade-up" data-aos-delay="500">
+                <div class="decalogo-num">10</div>
+                <div class="decalogo-text">Evitar proyectos que promuevan la manipulación, discriminación o daños
+                    sociales.</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Formato:</strong> Serie de tarjetas interactivas</p>
+        <p style="margin-top: 10px;">Documento de Identidad Ética Profesional</p>
+        <p
+            style="margin-top: 25px; font-size: 0.8rem; font-weight: 600; color: var(--primary); letter-spacing: 1.5px; text-transform: uppercase;">
+            Human First, Powered by Artificial Intelligence
+        </p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        function toggleMenu() {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>
